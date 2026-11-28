@@ -1,5 +1,7 @@
 # Academic Writing Guidelines
 
+Use this research supplement with the [TeamK writing guide](writing-style.md). TeamK revision `09ded53` retains the guide from Reviewer revision `25646e6`.
+
 Apply these rules to every topic publication, paper analysis, review, and
 experiment report. A paper-type skill may add structure but may not weaken the
 evidence or uncertainty rules below.

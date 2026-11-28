@@ -18,8 +18,8 @@ preserving example provenance and avoiding imitation or unsupported generality.
 
 ## Delegation to Code
 
-No code is required; rhetorical interpretation requires research judgment.
+Use `validate_writing.py` for guide integrity, catalog checks and advisory phrase findings. Editors assess meaning, evidence and tone.
 
 ## Code Requirements
 
-N/A
+Use Python with PyYAML for the existing catalog validator. Run the writing validator and its unit tests from the project root. The installer copies the guide, checks and workflow to initialized child projects.

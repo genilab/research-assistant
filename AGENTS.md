@@ -1,5 +1,7 @@
 # Research-assistant
 
+Apply the [TeamK writing guide](skills/writing-refine/docs/writing-style.md) to project-authored documentation, instructions and generated prose. Preserve supplied text and quotations. Record domain conventions in a separate project supplement. Run `python3 -B skills/writing-refine/code/validate_writing.py` during project validation and full verification.
+
 Research-assistant is an internal academic-research extension of
 Knowledge-worker. It retains Knowledge-worker's graph-based topic knowledge
 model and adds only topic-local paper, experiment, and publication indexes.

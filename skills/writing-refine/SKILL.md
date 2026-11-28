@@ -17,6 +17,8 @@ addition to the shared writing guidance. Ask for clarification when the example
 set, context, or proposed rule is ambiguous.
 Primary agent role: writing-agent.
 
+Apply the [TeamK writing guide](docs/writing-style.md) to authored prose. Keep research-specific conventions in the scholarly writing supplement.
+
 ## Workflow
 
 1. Read `docs/scholarly-writing-standard.md` and inspect only the supplied

@@ -14,6 +14,8 @@ set, context, or proposed rule is ambiguous.
 Primary agent role: writing-agent.
 - Dependencies: None.
 
+Apply the TeamK writing guide across the project. The local validator and pull-request workflow check the inherited baseline and flag selected phrases.
+
 ## Skill-specific requirements
 
 - Require supplied examples or instructions and a stated writing context.

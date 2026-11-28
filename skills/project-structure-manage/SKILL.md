@@ -38,6 +38,8 @@ Primary agent role: structure-agent.
    `INFO.md`. Record the selected repository visibility and README profile in
    `AGENTS.md`. Report the resulting structure, changes made, and open decisions.
 
+For derived projects, include the writing-refine and skill-validate packages and run `python3 -B skills/writing-refine/code/inherit_writing.py TARGET` from the source project. Run the target writing validator after installation. Keep custom research conventions in the project supplement.
+
 ## Constraints
 
 - Do not overwrite, delete, or reclassify existing material without explicit

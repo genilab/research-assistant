@@ -12,7 +12,7 @@
 - Plan: Summary, Description, Script Requirements, Delegation to Code, and Code Requirements sections passed.
 - Extended requirements: current plan requirements are represented in `docs/requirements.md`.
 - Integration: declared primary role, managed dependencies, and alphabetical Skills INFO action entry passed.
-- Executable checks: No executable code is delegated by this skill.
+- Executable checks: Run `python3 -B skills/writing-refine/code/validate_writing.py` and `python3 -B -m unittest discover -s skills/writing-refine/tests`. The tests cover installation, repeat installation, drift and quotation handling.
 
 ## Boundary
 
