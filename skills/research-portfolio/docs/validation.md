@@ -1,0 +1,5 @@
+- Format [PASSED] -- Front matter and bounded instructions are present.
+- Guidelines [PASSED] -- Deferred and negative work is preserved.
+- Structure [PASSED] -- Portfolio sources are named.
+- Operations [PASSED] -- Updates require an explicit request.
+- Reflection exercise [PASSED] -- A new field-observer report reopened a proposal to mandate structured sheets and prompted a question about capturing unanticipated events.

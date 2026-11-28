@@ -1,0 +1,5 @@
+- Format [PASSED] -- `SKILL.md` has matching front matter and one H1.
+- Guidelines [PASSED] -- Workflow preserves tentative status and human decisions.
+- Structure [PASSED] -- Workflow names schema-governed portfolio record locations.
+- Operations [PASSED] -- Confirmation gate precedes mutation.
+- Elicitation and filing [PASSED] -- An empty-portfolio exercise offered three questions from one tentative idea and sought the lead's choice. In scratch, a confirmed interest, idea and question were filed once and reused on replay.

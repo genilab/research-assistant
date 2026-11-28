@@ -1,0 +1,5 @@
+- Format [PASSED] -- Standard package format is used.
+- Guidelines [PASSED] -- Testability and alternative explanations are required.
+- Structure [PASSED] -- Research record types are explicit.
+- Operations [PASSED] -- Ethical/resource and approval gates precede action.
+- Design handoff [PASSED] -- In a two-session note-taking scenario the formulation identified competing explanations. Elaboration compared three candidate designs and left the selection with the lead.

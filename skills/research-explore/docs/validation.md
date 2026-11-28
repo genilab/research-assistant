@@ -1,0 +1,4 @@
+- Format [PASSED] -- Standard package entry point is present.
+- Guidelines [PASSED] -- Evidence distinctions and contrary views are required.
+- Structure [PASSED] -- Inputs and record destinations are scoped.
+- Operations [PASSED] -- Writing is authorization-gated.

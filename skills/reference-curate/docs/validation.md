@@ -1,0 +1,4 @@
+- Format [PASSED] -- Front matter and bounded workflow meet package format.
+- Guidelines [PASSED] -- Access limits, provenance, and deduplication are explicit.
+- Structure [PASSED] -- Reference record destination is defined.
+- Operations [PASSED] -- Retrieval and mutation have clear boundaries.

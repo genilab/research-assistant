@@ -1,0 +1,5 @@
+- Format [PASSED] -- Matching front matter, H1, and a bounded workflow are present.
+- Guidelines [PASSED] -- Explicit opt-in, authority limits, genre-aware evaluation, and evidence calibration are stated.
+- Structure [PASSED] -- The package supplies a review lens and requires an evidence packet, criteria, and prioritized findings.
+- Operation [PASSED] -- Supplied forms are used directly; saving, revision, submission, and contact remain separate authorized actions.
+- Review exercise [PASSED] -- An internal review located causal wording in the discussion of a fictional pilot, identified the unavailable denominator and explained the implications of nonrandomized order and unblinded scoring.

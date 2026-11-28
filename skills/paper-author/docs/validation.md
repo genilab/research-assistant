@@ -1,0 +1,6 @@
+- Format [PASSED] -- Matching front matter and bounded workflow are present.
+- Guidelines [PASSED] -- Genre-specific evidence rules are explicit.
+- Structure [PASSED] -- Manuscript tracking fields are required.
+- Operations [PASSED] -- Review/submission/authorship boundaries are clear.
+- Revision exercise [PASSED] -- With a proposed protocol and zero observations, the revised sentence described a proposed test. No result was asserted.
+- Manuscript exercise [PASSED] -- A fictional field-notes pilot yielded an abstract, question, related work, methods, results and discussion. Review traced a causal overclaim to aggregate counts. The revised discussion explained the missing denominator and retained both favorable and unfavorable observations.

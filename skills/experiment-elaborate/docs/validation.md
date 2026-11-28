@@ -1,0 +1,5 @@
+- Format [PASSED] -- Matching front matter, H1, bounded workflow, and required package records are present.
+- Guidelines [PASSED] -- The workflow requires alternatives, disconfirmation, validity analysis, and evidence-bound interpretation.
+- Structure [PASSED] -- The package routes to a reusable session guide and the project experiment-record schema.
+- Operation [PASSED] -- Execution, data collection, resource spending, recruitment, and reporting results are explicitly out of scope.
+- Two-turn exercise [PASSED] -- A simulated lead chose randomized groups after comparing three designs. The follow-up returned an unaided recall protocol with scoring, interpretation limits and open decisions.

@@ -1,0 +1,5 @@
+- Format [PASSED] -- Matching front matter, H1, and a bounded workflow are present.
+- Guidelines [PASSED] -- Claim provenance, access limits, contrary evidence, and focal-paper citation boundaries are explicit.
+- Structure [PASSED] -- The package includes a source-card/evidence-map reference and routes it from the workflow.
+- Operation [PASSED] -- Corpus reconciliation and constraints on systematic/comprehensive claims are specified.
+- Synthesis exercise [PASSED] -- A fictional full-text extract and an abstract supported different comparisons and recall intervals. The synthesis identified selection bias and left the next-day causal question open.
