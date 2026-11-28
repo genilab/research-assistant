@@ -8,7 +8,7 @@ description: Run a disciplined brainstorming session to turn a research question
 Use for `Elaborate experiment {question or research line}`. This is a design
 session, not an execution request. Read the linked question, hypothesis, line,
 literature analysis, and relevant constraints. Read
-[the experiment-design session guide](references/experiment-design-session.md).
+[the experiment-design session guide](docs/experiment-design-session.md).
 
 ## Workflow
 

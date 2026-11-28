@@ -14,12 +14,12 @@
 | [topic-create](topic-create/SKILL.md) | Create topic {name} | Creates a source-backed main-interest topic. | PASS — R3/R10; [Evidence](topic-create/docs/validation.md) |
 | [info-learn](info-learn/SKILL.md) | Learn info about {topic} | Registers source documents under a main interest. | PASS — R4/R10; [Evidence](info-learn/docs/validation.md) |
 | [knowledge-show](knowledge-show/SKILL.md) | Show knowledge [ALL or topic] | Displays available source-backed knowledge read-only. | PASS — R10; [Evidence](knowledge-show/docs/validation.md) |
-| [project-maintain](project-maintain/SKILL.md) | Initialize or validate the project | Maintains baseline project controls. | PASS — Project maintenance; [Evidence](project-maintain/docs/validation.md) |
-| [project-verify](project-verify/SKILL.md) | Verify all | Runs full project verification. | PASS — Project verification; [Evidence](project-verify/docs/validation.md) |
+| [project-maintain](project-maintain/SKILL.md) | Initialize or validate the project | Maintains baseline project controls. | PASS — R12 covers the layout check. Project maintenance; [Evidence](project-maintain/docs/validation.md) |
+| [project-verify](project-verify/SKILL.md) | Verify all | Runs full project verification. | PASS — R12 covers the layout check. Project verification; [Evidence](project-verify/docs/validation.md) |
 | [skill-maintain](skill-maintain/SKILL.md) | Create, revise, validate, or verify a skill | Maintains skill packages and evidence. | PASS — R9; [Evidence](skill-maintain/docs/validation.md) |
 | [skill-index](skill-index/SKILL.md) | Refresh skills index | Reconciles package inventory and catalog evidence. | PASS — R9; [Evidence](skill-index/docs/validation.md) |
 | [agent-maintain](agent-maintain/SKILL.md) | Maintain AGENTS.md | Maintains dispatcher and project instructions. | PASS — R1/R9; [Evidence](agent-maintain/docs/validation.md) |
-| [document-maintain](document-maintain/SKILL.md) | Maintain documentation | Maintains project documentation. | PASS — R11 covers the inherited writing guide and validator. R1; [Evidence](document-maintain/docs/validation.md) |
+| [document-maintain](document-maintain/SKILL.md) | Maintain documentation | Maintains project documentation. | PASS — R12 covers layout and inheritance. R11 covers the inherited writing guide and validator. R1; [Evidence](document-maintain/docs/validation.md) |
 | [readme-maintain](readme-maintain/SKILL.md) | Maintain README | Maintains README when it is applicable or requested. | PASS — Documentation support; [Evidence](readme-maintain/docs/validation.md) |
 | [infographics-maintain](infographics-maintain/SKILL.md) | Maintain infographic | Maintains the public project infographic and visual guidance. | PASS — Documentation support; [Evidence](infographics-maintain/docs/validation.md) |
 | [release-maintain](release-maintain/SKILL.md) | Maintain release | Prepares an explicitly authorized release. | PASS — Release support; [Evidence](release-maintain/docs/validation.md) |

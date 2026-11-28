@@ -2,6 +2,8 @@
 
 Apply the [TeamK writing guide](skills/document-maintain/docs/writing-style.md) to project-authored documentation, instructions and generated prose. Preserve supplied text and quotations. Record domain conventions in a separate project supplement. Run `python3 -B skills/document-maintain/code/validate_writing.py` during project validation and full verification.
 
+Follow the [TeamK project layout](skills/document-maintain/docs/project-layout.md) in this project and its descendants. Run `python3 -B skills/document-maintain/code/validate_layout.py` during project validation and verification.
+
 Research-assistant is a human-governed, multi-agent academic research
 specialization of Knowledge-worker. The authoritative intention, purpose,
 knowledge model, and operating model are in [assets/docs/definitions.md](assets/docs/definitions.md).

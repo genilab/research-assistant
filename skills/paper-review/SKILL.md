@@ -12,7 +12,7 @@ archive a paper. For developmental feedback to a named collaborator or student,
 confirm that an informal feedback mode—not an official review—is wanted.
 
 Read the manuscript and all available linked evidence before judging it. Read
-[the review lens](references/review-lens.md). When the user names or supplies a
+[the review lens](docs/review-lens.md). When the user names or supplies a
 venue form, read and use that form directly; do not invent fields, policies, or
 scoring scales. If the source is incomplete or inaccessible, state precisely
 what could not be assessed rather than inferring its contents.

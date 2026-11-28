@@ -87,3 +87,9 @@ README and baseline skills are retained as adapted project assets. Its configure
 GitHub destination is https://github.com/genilab/research-assistant.git;
 commits, synchronization, and publication remain separate authorized actions.
 Research portfolio initialization remains the first operational action.
+
+## Project folders
+
+This project inherits TeamK project layout v1 from Knowledge-worker. See the [layout guide](../../skills/document-maintain/docs/project-layout.md).
+
+- `knowledge/` Research interests, curated references, research records and manuscripts.

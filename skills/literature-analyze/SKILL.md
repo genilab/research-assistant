@@ -6,7 +6,7 @@ description: Produce an evidence-bounded literature analysis, related-work surve
 # Analyze Literature
 
 Use for `Analyze literature for {topic}`, a related-work section, a survey, or
-an annotated synthesis. Read [the evidence-synthesis model](references/evidence-synthesis-model.md).
+an annotated synthesis. Read [the evidence-synthesis model](docs/evidence-synthesis-model.md).
 Use `reference-curate` to add or correct catalog records; this skill analyzes an
 identified corpus and does not claim an exhaustive search merely because it has
 many sources.
