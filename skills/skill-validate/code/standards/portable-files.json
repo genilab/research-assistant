@@ -1,10 +1,9 @@
 {
   "skills/document-maintain/docs/writing-style.md": "9d18ae78d45d29218b5bdde7ead3281ab250236541a78d6154266758c0f1e85f",
-  "skills/document-maintain/docs/project-layout.md": "c6b0667a04f7ea4b2d7684de192128610b696ab8a6d3ebe88f315b138116a2d8",
-  "skills/document-maintain/code/validate_layout.py": "0fb317565a87009569c700fd6b6ec19670aa6690ce03e357d3e5273215da7e21",
+  "skills/document-maintain/docs/project-layout.md": "2e510bb659d43e6a4b48ce8457d2a71b7f983e3f934b636d874eed72fcc97aa9",
+  "skills/document-maintain/code/validate_layout.py": "ed7a2d5483fc23bad1fd53106e6e9ea10f0a277f4ab6f8f7cb01b1eff62abaac",
   "skills/document-maintain/code/tests/test_layout.py": "0f2f28c38018b7c2a6c498a21b9c9b483a587bba033dd4270a3a52bd0a152828",
   "skills/document-maintain/code/validate_writing.py": "41d20bf3200b001b4d933c180e8d68aa03915be4d006bf8a8aa727bc5fd116ed",
-  "skills/document-maintain/code/inherit_writing.py": "42d0d66c937b0b26e8e154b77a6f43140f62a5057334522e8b93ac7bc88cc07b",
-  "skills/document-maintain/code/tests/test_writing.py": "eac6a12bf9fec663728a7b16ad91fabe07beb7b34dc60e5d9bd02718d9883382",
-  ".github/workflows/project-standards.yml": "a86899b2b81385fd2da2a327882ae443e482c6eeae66da05bed564d5efdf0ef0"
+  "skills/document-maintain/code/inherit_writing.py": "5673f1dddc0efedc5b52c507365082984dae9d6e242b489b124977f0f7660062",
+  "skills/document-maintain/code/tests/test_writing.py": "eac6a12bf9fec663728a7b16ad91fabe07beb7b34dc60e5d9bd02718d9883382"
 }

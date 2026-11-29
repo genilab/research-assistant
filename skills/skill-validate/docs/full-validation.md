@@ -6,11 +6,11 @@ Run from the project root with Python 3.9 or later and PyYAML installed.
 python3 -B skills/skill-validate/code/validate_project.py
 ```
 
-The command checks project layout, project configuration, skill packages and catalog, file integrity, public documentation, research topic inventory, writing, source documentation, catalog freshness and package test suites. It discovers every package test suite and checks that tests live in `code/tests/`. Independent checks continue after a failure. The exit status is nonzero if any gate fails. CI uses the same entry point.
+The command checks project layout, project configuration, skill packages and catalog, file integrity, public documentation, research topic inventory, writing, source documentation, catalog freshness and package test suites. It discovers every package test suite and checks that tests live in `code/tests/`. Independent checks continue after a failure. The exit status is nonzero if any gate fails. Use this command for project validation, including after a skill refresh and before release.
 
 ## Local checks
 
-The [layout checker](../../document-maintain/code/validate_layout.py) checks controls and dispatcher structure. The [package checker](../../skill-maintain/code/validate_skill_catalog.py) verifies the skill index and package format. The [integrity manifest](../code/standards/portable-files.json) pins the project’s eight portable files. Routine validation runs entirely from this checkout. An optional `--baseline PATH` audit verifies a supplied reference copy.
+The [layout checker](../../document-maintain/code/validate_layout.py) checks controls and dispatcher structure. The [package checker](../../skill-maintain/code/validate_skill_catalog.py) verifies the skill index and package format. The [integrity manifest](../code/standards/portable-files.json) pins the project’s seven portable files. Routine validation runs entirely from this checkout. An optional `--baseline PATH` audit verifies a supplied reference copy.
 
 The identity check covers project-authored documentation throughout the checkout, including requirements, validation records, templates and the starter knowledge guide. Both package record writers take the project name from [project definitions](../../../assets/core/definitions.md). Supplied research sources and license notices retain their attribution. A changed public action also requires a matching dispatcher route, README entry and owning skill.
 

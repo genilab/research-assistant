@@ -5,6 +5,5 @@
   "skills/document-maintain/code/tests/test_layout.py": "ac73d5a98af384ebe9a276302c6b85dc3ab625af9a2eb8796db086bbd28bf2ba",
   "skills/document-maintain/code/validate_writing.py": "ca46ce96aca1873b5b03dd1293aa185726617695753576c92e161a46c9aa2389",
   "skills/document-maintain/code/inherit_writing.py": "62f75a1980ed76300cb29c98b7594f983f5d49f73c2d8eebb8ec63b8cd712dc0",
-  "skills/document-maintain/code/tests/test_writing.py": "eac6a12bf9fec663728a7b16ad91fabe07beb7b34dc60e5d9bd02718d9883382",
-  ".github/workflows/teamk-writing.yml": "817d636b1d02279b88def95223942fb712d23ccf346752ac6cb1425b1e78eb90"
+  "skills/document-maintain/code/tests/test_writing.py": "eac6a12bf9fec663728a7b16ad91fabe07beb7b34dc60e5d9bd02718d9883382"
 }

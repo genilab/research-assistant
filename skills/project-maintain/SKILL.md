@@ -35,7 +35,7 @@ Primary agent role: structure-agent.
    Info entry, and add the portable GitHub action block to the maintenance dispatcher in `AGENTS.md`. Record the selected repository visibility and README profile in
    the project definitions. Report the resulting structure, changes made, and open decisions.
 
-For derived projects, include the document-maintain and skill-validate packages and run `python3 -B skills/document-maintain/code/inherit_writing.py TARGET` from the source project. Run the target writing validator after installation. Keep custom research conventions in the project supplement.
+For derived projects, include the document-maintain and skill-validate packages and run `python3 -B skills/document-maintain/code/inherit_writing.py TARGET` from the source project. Run the target’s full automated project validator after installation. Keep custom research conventions in the project supplement.
 
 ## Constraints
 

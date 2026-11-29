@@ -53,4 +53,4 @@ AI instruction:
   behavior-affecting change with requirements and executable tests instead of
   hiding it in a documentation pass.
 
-The integrity manifest pins the approved portable guides, checks and workflow. Preserve their license notices. Validate those files by digest. Apply the local prologue and overview rules to project-owned files.
+The integrity manifest pins the approved portable guides, checks and tests. Preserve their license notices. Validate those files by digest. Apply the local prologue and overview rules to project-owned files.

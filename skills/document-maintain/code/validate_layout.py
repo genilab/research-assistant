@@ -8,7 +8,7 @@ from inherit_writing import FILES
 
 ROOT = Path(__file__).resolve().parents[3]
 GUIDE = "skills/document-maintain/docs/project-layout.md"
-GUIDE_DIGEST = "c6b0667a04f7ea4b2d7684de192128610b696ab8a6d3ebe88f315b138116a2d8"
+GUIDE_DIGEST = "2e510bb659d43e6a4b48ce8457d2a71b7f983e3f934b636d874eed72fcc97aa9"
 CONTROLS = [f"assets/core/{name}.md" for name in ("definitions", "requirements", "validation")]
 AGENT_SECTIONS = ["## Operations", "### Operating cycle", "### Action dispatcher"]
 QA_SECTIONS = ["## Pending Actions", "## Latest Automated Validation", "## Validation Status"]

@@ -27,4 +27,4 @@ Use `validate_writing.py` for guide integrity, catalog checks and advisory phras
 
 ## Code Requirements
 
-Use Python with PyYAML for the existing catalog validator. Run the writing validator and its unit tests from the project root. The installer copies the guide, checks and workflow to initialized child projects.
+Use Python with PyYAML for the existing catalog validator. The full automated project validator runs the writing check and its unit tests. The installer copies the portable guides, checks and tests into initialized projects.

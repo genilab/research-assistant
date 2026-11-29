@@ -4,9 +4,9 @@ Research-assistant helps a researcher turn interests and questions into a resear
 
 Use the [project definitions](assets/core/definitions.md) for identity, publication profile and operating model, the [requirements](assets/core/requirements.md) for acceptance criteria, and the [validation record](assets/core/validation.md) for evidence and human review.
 
-Apply the [writing guide](skills/document-maintain/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/document-maintain/code/validate_writing.py` during validation and verification.
+Apply the [writing guide](skills/document-maintain/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations.
 
-Follow the [project layout](skills/document-maintain/docs/project-layout.md). Run `python3 -B skills/document-maintain/code/validate_layout.py` from the project root during validation and verification.
+Follow the [project layout](skills/document-maintain/docs/project-layout.md). Run `python3 -B skills/skill-validate/code/validate_project.py` from the project root for automated validation.
 
 ## Operations
 

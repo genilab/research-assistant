@@ -28,16 +28,11 @@ retaining the common locations, review records and skill routes.
 
 ## Initializing and checking a project
 
-Initialize the clone using its bundled guides, skills, tests and CI configuration.
+Initialize the clone using its bundled guides, skills and automated validator.
 Use the project name from its definitions in AGENTS.md. Adapt the cycle and routes
 to the installed skills. Record the layout version and domain folders in the
 project definitions and check them against the requirements. Preserve local
 customizations, data and history. Source references in knowledge records retain
 their original attribution.
 
-Run `python3 -B skills/document-maintain/code/validate_layout.py` and the writing
-and catalog checks. For an explicitly requested comparison with another checkout, the layout
-checker accepts an optional `--baseline PATH`. Run the
-project's domain checks and inspect the master index against its records.
-Correct failures and rerun the checks before recording the result. A successful
-automated run supplies evidence for human review.
+Run `python3 -B skills/skill-validate/code/validate_project.py` from the project root to check the layout, writing, catalogs, research records and package tests. Use `--baseline PATH` for a requested reference comparison. Record the result in the project validation record.

@@ -241,15 +241,14 @@ def documentation(root):
 
 def reference_layout(root, baseline):
     """Verify structure locally and, on request, check the supplied reference revision."""
-    if baseline is None or (baseline / ".github/workflows/project-standards.yml").is_file():
-        return validate_layout.validate(root, baseline)
-    errors = validate_layout.validate(root)
+    if baseline is None:
+        return validate_layout.validate(root)
     manifest = json.loads((REFERENCE / "reference-files.json").read_text())
     for name, digest in manifest.items():
         path = baseline / name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-            errors.append(f"{name}: supplied reference differs from the recorded revision")
-    return errors
+            return validate_layout.validate(root, baseline)
+    return validate_layout.validate(root)
 
 
 def run_full(root, baseline=None):

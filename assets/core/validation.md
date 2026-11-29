@@ -16,7 +16,7 @@ The [validation skill](../../skills/skill-validate/docs/full-validation.md#resea
 
 | Element | Evidence / attention required | Automated Validation | Human Validation |
 | --- | --- | --- | --- |
-| Folder structure | The layout checker found the project controls in `assets/core/` and verified their dispatcher links. The integrity manifest pins eight portable files. | PASS | PENDING |
+| Folder structure | The layout checker found the project controls in `assets/core/` and verified their dispatcher links. The integrity manifest pins seven portable files. | PASS | PENDING |
 | Project definitions and requirements | The four configuration fields and requirement register passed structural checks. | PASS | PENDING |
 | Requirement alignment | The [register](requirements.md) gives each requirement an observable check. Every package plan references existing requirement IDs. | PASS | PENDING |
 | Skill alignment | All 21 packages have conforming headers, definitions and validation records. The skills index matches the package inventory and evidence. | PASS | PENDING |

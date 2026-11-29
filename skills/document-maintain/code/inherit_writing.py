@@ -13,11 +13,10 @@ FILES = [
     PACKAGE / "code/validate_writing.py",
     PACKAGE / "code/inherit_writing.py",
     PACKAGE / "code/tests/test_writing.py",
-    Path(".github/workflows/project-standards.yml"),
 ]
-ENTRY = "Apply the [writing guide](skills/document-maintain/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations. Run `python3 -B skills/document-maintain/code/validate_writing.py` during validation and verification."
+ENTRY = "Apply the [writing guide](skills/document-maintain/docs/writing-style.md) to project-authored prose. Preserve supplied text and quotations."
 
-LAYOUT_ENTRY = "Follow the [project layout](skills/document-maintain/docs/project-layout.md). Run `python3 -B skills/document-maintain/code/validate_layout.py` from the project root during validation and verification."
+LAYOUT_ENTRY = "Follow the [project layout](skills/document-maintain/docs/project-layout.md). Run `python3 -B skills/skill-validate/code/validate_project.py` from the project root for automated validation."
 
 
 def install(target):
