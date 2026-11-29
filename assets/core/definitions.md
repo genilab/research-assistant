@@ -7,6 +7,10 @@ project_github: https://github.com/genilab/research-assistant.git
 
 # Research-assistant definitions
 
+## Project description
+
+A multi-agent research assistant for maintaining research projects, designing studies, and helping with publications.
+
 ## Intention and purpose
 
 Help a researcher develop an academic research portfolio, connect scholarly claims to sources, compare competing hypotheses and designs, and write manuscripts supported by the available evidence.

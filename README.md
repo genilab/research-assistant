@@ -1,6 +1,6 @@
 <h1 align="center">Research-assistant</h1>
 
-<p align="center">A multi-agent research assistant for developing research questions, designing studies, and writing papers.</p>
+<p align="center">A multi-agent research assistant for maintaining research projects, designing studies, and helping with publications.</p>
 
 ![A human research lead works with a writer, curator, analyst, and experimenter. Research interests, sources, and questions feed a cycle that produces linked references, research assets, ideas, experiments, and papers.](assets/diagrams/research-assistant-cycle-and-outputs.png)
 
