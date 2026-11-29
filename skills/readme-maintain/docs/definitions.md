@@ -17,6 +17,7 @@ assets. It produces an accurate README or a clear gap report. Use `Maintain READ
 ## Requirements
 
 - Explain the first research conversation, optional private backup and selective upstream skill refresh under the public template’s onboarding headings.
+- List every public research and maintenance prompt once under Available actions, including `Refresh research skills`.
 - Generate public copy from project-local definitions, actions and assets.
 - Select the README profile in the project definitions and preserve its publication boundaries.
 - For a public README, verify the overview diagram, evidence-backed badges in Agent Skills, Python version, skill count and license order, a centered operating cycle, benefit bullets, Getting started, and exact prompts written as sentences under Available actions.

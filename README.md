@@ -83,3 +83,4 @@ Send these requests to the assistant in chat. Replace each placeholder with your
 - `Write results paper for {topic}` drafts an empirical paper linking its claims to the study plan and observed findings.
 - `Review paper {manuscript}` returns a critique with evidence and revision priorities.
 - `Revise paper {manuscript}` applies requested edits and flags unresolved questions for the author.
+- `Refresh research skills` previews updates from the public repository and applies the skill changes you choose.

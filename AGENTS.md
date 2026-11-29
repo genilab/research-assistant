@@ -26,7 +26,7 @@ Enter through the requested action when its inputs are available. The researcher
 
 After a topic or publication changes, its owner updates the topic records and invokes Refresh master index. A read-only review leaves the index intact.
 
-Match the request to one row and read its owning skill before acting. The [skills index](skills/INDEX.md) lists triggers and validation evidence. The coordinator checks the output and records any outstanding decision before handing work to another role.
+The README lists the Research and Public maintenance prompts under Available actions. Match the request to one row and read its owning skill before acting. The [skills index](skills/INDEX.md) lists triggers and validation evidence. The coordinator checks the output and records any outstanding decision before handing work to another role.
 
 | Cycle | Subcycle | Action | Workflow | Owning skills |
 | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ Match the request to one row and read its owning skill before acting. The [skill
 | Research | Communicate | `Revise paper {manuscript}` | Confirm revision scope → edit selected passages → report open decisions. | [manuscript-edit](skills/manuscript-edit/SKILL.md) |
 | Project | Documentation | Refresh master index | Read the project identity and local records → regenerate the three inventory tables → verify links. | [info-maintain](skills/info-maintain/SKILL.md) |
 | Project | Structure | Maintain project structure | Check controls, layout and the master index. | [project-maintain](skills/project-maintain/SKILL.md) |
-| Project | Maintenance | Refresh research skills | Fetch the public source → preview skill changes → reconcile selected updates with local edits → validate. | [github-maintain](skills/github-maintain/SKILL.md) |
+| Project | Public maintenance | `Refresh research skills` | Fetch the public source → preview skill changes → reconcile selected updates with local edits → validate. | [github-maintain](skills/github-maintain/SKILL.md) |
 | Project | Documentation | Maintain README | Reconcile the README with the public actions and infographic. | [readme-maintain](skills/readme-maintain/SKILL.md) |
 | Project | Documentation | Validate README / Verify README | Assess format, prompts, badges and local links. | [readme-maintain](skills/readme-maintain/SKILL.md) |
 | Project | Validation | Validate project | Run all independent gates and record their results. | [skill-validate](skills/skill-validate/SKILL.md) |

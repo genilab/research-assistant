@@ -15,6 +15,7 @@ rather than inventing content.
 ## Script Requirements
 
 - Explain the first research conversation, optional private backup and selective upstream skill refresh under the public template’s onboarding headings.
+- List every public research and maintenance prompt once under Available actions, including `Refresh research skills`.
 - Generate public copy from project-local definitions, actions and assets.
 
 - Select the README profile in the project definitions and preserve its publication boundaries.

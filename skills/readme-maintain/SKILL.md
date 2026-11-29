@@ -26,7 +26,7 @@ Primary agent role: publication-agent.
 3. Use approved identity, verified capabilities, validation evidence, real
    assets, and accurate existing README material. Do not expose private
    operating details or planned capabilities as present facts.
-4. For a public README, follow the template’s centered identity, overview diagram, applicable badges, centered operating cycle, benefit bullets, Getting started and Available actions. Use the onboarding sequence in the public template for the first research conversation, optional private backup and skill-only updates. Write one sentence per public prompt. In assessment mode, check the existing README against the same template and report findings without rewriting it.
+4. For a public README, follow the template’s centered identity, overview diagram, applicable badges, centered operating cycle, benefit bullets, Getting started and Available actions. Use the onboarding sequence in the public template for the first research conversation, optional private backup and skill-only updates. List each Research and Public maintenance prompt from the dispatcher once under Available actions, including `Refresh research skills`. In assessment mode, check the existing README against the same template and report findings without rewriting it.
 5. Ask for clarification about any material gap before creating the affected
    section. Do not infer public claims, access rules, or release details.
 6. Produce the updated README and a concise gap report for any unanswered

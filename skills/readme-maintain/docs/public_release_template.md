@@ -50,4 +50,5 @@ Open the clone with an assistant and request `Initialize research portfolio`. {D
 
 {Explain how to send requests in chat and link to the skills catalog.}
 
-- `{Exact public request}` produces {observable result}.
+- `{Exact research prompt}` produces {observable result}.
+- `Refresh research skills` previews updates from the public repository and applies the skill changes you choose.

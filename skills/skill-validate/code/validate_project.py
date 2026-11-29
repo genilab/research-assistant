@@ -96,20 +96,23 @@ def configuration(root):
     return errors
 
 
-def research_routes(root):
-    """Compare the published research actions with the actual five-column dispatcher."""
-    errors = []
-    dispatcher = (root / "AGENTS.md").read_text().partition("### Action dispatcher\n")[2].split("\n## ", 1)[0]
+def public_routes(instructions, errors):
+    """Select the dispatcher rows published under Available actions."""
+    dispatcher = instructions.partition("### Action dispatcher\n")[2].split("\n## ", 1)[0]
     rows = validate_layout.check_table(dispatcher, validate_layout.DISPATCH, "AGENTS.md", errors)
-    if not rows:
-        return errors
+    return [row for row in rows if row[0] == "Research" or row[:2] == ["Project", "Public maintenance"]]
+
+
+def research_routes(root):
+    """Compare all published actions and their owners with the dispatcher."""
+    errors = []
+    routes = public_routes((root / "AGENTS.md").read_text(), errors)
     readme = (root / "README.md").read_text().partition("## Available actions")[2].split("\n## ", 1)[0]
     advertised = re.findall(r"^- `([^`]+)`", readme, re.M)
-    research = [row for row in rows if row[0] == "Research"]
-    actions = [row[2].strip("`") for row in research]
+    actions = [row[2].strip("`") for row in routes]
     if not advertised or sorted(actions) != sorted(advertised) or len(actions) != len(set(actions)):
         errors.append("Research dispatcher and public inventory differ")
-    for row, action in zip(research, actions):
+    for row, action in zip(routes, actions):
         owner = re.fullmatch(r"\[[^\]]+\]\((skills/[\w-]+/SKILL\.md)\)", row[4])
         path = root / owner[1] if owner else None
         if not path or not path.is_file() or action not in " ".join(path.read_text().split()):
@@ -204,7 +207,7 @@ def documentation(root):
         return ["README.md: missing public README"]
     agents = root / "AGENTS.md"
     routes = agents.read_text() if agents.is_file() else ""
-    public_actions = re.findall(r"^\| Research \| [^|]+ \| `([^`]+)` \|", routes, re.M)
+    public_actions = [row[2].strip("`") for row in public_routes(routes, errors)]
     guide = root / "skills/skill-validate/docs/full-validation.md"
     version = re.search(r"Python (\d+\.\d+) or later", guide.read_text()) if guide.is_file() else None
     labels = ["Agent Skills"]
@@ -271,7 +274,7 @@ def run_full(root, baseline=None):
     assess("Portable file integrity", lambda: portable_files(root))
     assess("Project configuration", lambda: configuration(root))
     assess("Skill packages and skills index", lambda: validate_skill_catalog.validate(root))
-    assess("Dispatcher coverage of public research actions", lambda: research_routes(root))
+    assess("Dispatcher coverage of public actions", lambda: research_routes(root))
     assess("Master index freshness", lambda: command(["skills/info-maintain/code/render_master_index.py", "--check"]))
     assess("Research topic inventory", lambda: knowledge_index(root))
     assess("Project documentation identity", lambda: documentation_identity(root))

@@ -8,7 +8,7 @@ Human review of the project structure and research workflows is pending.
 
 **2026-11-29 · PASS.** The [full project validator](../../skills/skill-validate/docs/full-validation.md) passed all 18 checks in the working tree and in an isolated copy of the distributable files. Both runs used Python 3.9.6 and PyYAML 6.0.3.
 
-All 37 tests passed across five suites. The writing check covered 113 Markdown files with zero warnings and zero baseline errors. The documentation identity check covered the [requirements register](requirements.md), this dashboard, all 21 skill packages, the starter knowledge guide and project templates. The 21 package requirements records and 21 validation records were regenerated using the configured project name. The dispatcher and README checks verified all 18 public research actions.
+All 37 tests passed across five suites. The writing check covered 113 Markdown files with zero warnings and zero baseline errors. The documentation identity check covered the [requirements register](requirements.md), this dashboard, all 21 skill packages, the starter knowledge guide and project templates. The 21 package requirements records and 21 validation records were regenerated using the configured project name. The dispatcher and README checks verified 19 Available actions, including 18 research prompts and `Refresh research skills`.
 
 The [validation skill](../../skills/skill-validate/docs/full-validation.md#research-workflow-exercises) records earlier design, literature and paper-review exercises. This run assessed the implementation and its tests. Human acceptance is recorded separately.
 

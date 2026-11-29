@@ -42,11 +42,11 @@ class ValidateCatalogTest(unittest.TestCase):
         dispatcher = instructions.split("### Action dispatcher", 1)[1].split("\n## ", 1)[0]
         pattern = r"^- `([^`]+)`"
         public = re.findall(pattern, advertised, re.M)
-        self.assertCountEqual(public, [row.split("|")[3].strip(" `") for row in dispatcher.splitlines() if row.startswith("| Research |")])
+        routes = [row for row in dispatcher.splitlines() if row.startswith(("| Research |", "| Project | Public maintenance |"))]
+        self.assertIn("Refresh research skills", public)
+        self.assertCountEqual(public, [row.split("|")[3].strip(" `") for row in routes])
         self.assertEqual(len(public), len(set(public)))
-        for route in dispatcher.splitlines():
-            if not route.startswith("| Research |"):
-                continue
+        for route in routes:
             action = route.split("|")[3].strip(" `")
             owner = re.search(r"\(skills/([\w-]+)/SKILL\.md\)", route)[1]
             skill = (project / "skills" / owner / "SKILL.md").read_text()
