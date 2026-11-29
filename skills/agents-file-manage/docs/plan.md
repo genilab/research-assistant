@@ -1,5 +1,7 @@
 # Plan
 
+Project requirements: R1, R2, R9
+
 ## Summary
 
 Create or maintain one project `AGENTS.md` through a single evidence-based
@@ -13,6 +15,8 @@ contract or makes the smallest revision justified by confirmed project
 decisions.
 
 ## Script Requirements
+
+- Write the operating contract in the project’s own vocabulary with local controls, an operating cycle, a single dispatcher and a final Agent roles table.
 
 - It must confirm project identity, role, resource locations, and boundaries
   before creating or revising `AGENTS.md`.

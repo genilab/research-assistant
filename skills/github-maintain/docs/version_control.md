@@ -6,6 +6,7 @@ versioning during structure setup.
 
 ## Public Actions
 
+- `Refresh research skills` fetches the public source, previews skill changes and applies the researcher’s selection locally.
 - `GitHub status` inspects state without changing it.
 - `GitHub connect {owner/repository}` initializes only the confirmed project
   root and configures a non-conflicting existing or newly approved remote.
@@ -35,7 +36,7 @@ an ambiguous project root.
 
 When GitHub versioning is selected during project setup, copy the complete
 `github-maintain` package, including this reference, into the target's local
-`skills/` folder. Add its row to `skills/INFO.md`, add the `GitHub {action}`
+`skills/` folder. Add its row to `skills/INDEX.md`, add the `GitHub {action}`
 block to the target `AGENTS.md`, and describe the action in the target root
-`INFO.md`. The target keeps its own remote, GitHub history, tags, releases, and
+`INDEX.md`. The target keeps its own remote, GitHub history, tags, releases, and
 project-specific pre-commit reconciliation rules.

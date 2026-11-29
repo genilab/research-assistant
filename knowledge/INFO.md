@@ -1,17 +1,15 @@
 # Research-assistant Knowledge Info
 
-This is the entry point for durable, topic-based research knowledge. No topics
-have been created yet.
+Start with `Initialize research portfolio` to discuss your interests, core
+ideas, and questions. Confirmed topics appear below. The [master index](../INDEX.md) lists working manuscripts, reports and topic scopes across the portfolio.
 
 ## Knowledge topics
 
-When topics exist, list each as:
+No topics yet.
 
-```md
-- [Topic display name](topic-slug/)
-```
+## Topic structure
 
-Each topic retains the Knowledge-worker schema:
+Each topic retains the project topic schema:
 
 - `references/` for preserved source material;
 - `{topic-slug}_info.md` for attributed learning and a concise current summary;
@@ -27,6 +25,6 @@ The research extension adds only:
 - `experiments/INFO.md` for plans, results, analyses, and reports; and
 - `publications/INFO.md` for topic analyses, briefs, reports, and papers.
 
-Use [the topic INFO template](../skills/topic-create/docs/topic-info-template.md)
-when creating a topic. Only `topic-create` or a verified reconciliation through
-`knowledge-base-maintain` updates this main index.
+Use [the topic INFO template](../skills/topic-maintain/docs/topic-info-template.md)
+when creating a topic. The topic maintenance skill updates this index when
+creating a confirmed topic or reconciling existing folders.

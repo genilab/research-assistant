@@ -1,5 +1,7 @@
 # Skill Plan — research-topic
 
+Project requirements: R4, R5
+
 ## Summary
 
 This external skill performs **researching one focused knowledge topic**.

@@ -1,41 +1,53 @@
-# {Project Name}
+<h1 align="center">{Project name}</h1>
 
-{One verified sentence describing the project.}
+<p align="center">{One sentence naming the project and its primary result.}</p>
 
-## Infographics
+![{Describe the inputs, operating cycle, and outputs}](assets/diagrams/{rendered-overview})
 
-{Embed or link only an approved, release-ready infographic. If no approved
-asset exists, state that no infographic is published for this release.}
+<p align="center">
+  <img alt="Agent Skills" src="{agent skills badge}">
+  <img alt="Python: {version}" src="{python badge}">
+  <img alt="Skills: {count}" src="{skill count badge}">
+  <a href="LICENSE"><img alt="License: MIT" src="assets/diagrams/license.svg"></a>
+</p>
 
-## Badges
+## Overview
 
-{Use only verified badges, such as the current GitHub Release badge.}
+{Describe how the project organizes its work and what it produces.}
 
-## What does {Project Name} do?
+The cycle works as follows.
 
-{Verified description of the project.}
+<p align="center"><strong>{First stage} → {Next stage} → {Final stage}</strong></p>
 
-### What makes it different?
+{Explain where a researcher can enter the cycle and which decisions they own.}
 
-- {Verified differentiator.}
-- {Verified differentiator.}
-- {Verified differentiator.}
+### Why do we need this?
+
+{Introduce the needs this project addresses.}
+
+- **{Benefit}.** {Give a concrete example.}
 
 ## Getting started
 
+Clone the repository into a folder for your research portfolio.
+
 ```sh
-mkdir -p {parent-folder}
-cd {parent-folder}
-git clone {repository-url}
-cd {repository-folder}
+git clone {verified repository URL} my-research-portfolio
+cd my-research-portfolio
 ```
 
-## What can you do next?
+Open the clone with an assistant and request `Initialize research portfolio`. {Describe what the researcher can share, how the assistant helps shape questions and compare research lines, and who chooses the first line.}
 
-- {Public operation}: `{command or concise instruction}`
-- {Public operation}: `{command or concise instruction}`
-- {Public operation}: `{command or concise instruction}`
+### Saving your copy
 
-Keep this template public, concise, and evidence-based. Do not expose internal
-operating instructions, private plans, QA details, credentials, or unverified
-roadmap claims.
+{Recommend an optional private GitHub backup. Explain the empty private repository, the distinction between public upstream and private origin, and how to save selected work with a commit and push.}
+
+### Keeping it up to date
+
+{Explain the Refresh research skills request, its public source, the change preview, and the researcher’s choice about updates and local customizations. Explain how research records are preserved.}
+
+## Available actions
+
+{Explain how to send requests in chat and link to the skills catalog.}
+
+- `{Exact public request}` produces {observable result}.

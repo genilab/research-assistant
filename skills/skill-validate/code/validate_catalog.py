@@ -16,13 +16,15 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 
 import yaml
 
 
-ALLOWED_FRONT_MATTER = {"name", "description", "license", "allowed-tools", "metadata"}
+ALLOWED_FRONT_MATTER = {"name", "description"}
 REQUIRED_SKILL_SECTIONS = ("Scope", "Workflow", "Constraints")
 REQUIRED_PLAN_SECTIONS = (
     "Summary",
@@ -31,6 +33,7 @@ REQUIRED_PLAN_SECTIONS = (
     "Delegation to Code",
     "Code Requirements",
 )
+ACTION = re.compile(r"^Catalog action: (.+)$", re.M)
 ROLE = re.compile(r"^Primary agent role: ([a-z][a-z0-9-]*)\.$", re.M)
 
 
@@ -69,7 +72,9 @@ def _section(source: str, heading: str) -> str:
 
 def _script_requirements(plan: str) -> list[str]:
     """Return the plan's explicitly stated, skill-specific requirements."""
-    return re.findall(r"^- (.+)$", _section(plan, "Script Requirements"), re.M)
+    section = _section(plan, "Script Requirements")
+    items = re.findall(r"^- ([^\n]+(?:\n[ \t]+[^\n]+)*)", section, re.M)
+    return [" ".join(item.split()) for item in items]
 
 
 def check(project: Path, require_requirements: bool = True) -> list[str]:
@@ -89,8 +94,8 @@ def check(project: Path, require_requirements: bool = True) -> list[str]:
     for package in packages:
         skill = package / "SKILL.md"
         plan = package / "docs/plan.md"
-        qa = package / "docs/qa.md"
-        requirements = package / "docs/requirements.md"
+        qa = package / "docs/validation.md"
+        requirements = package / "docs/definitions.md"
         if not all(path.is_file() for path in (skill, plan, qa)):
             errors.append(f"{package.name}: missing SKILL.md, plan, or QA")
             continue
@@ -102,13 +107,13 @@ def check(project: Path, require_requirements: bool = True) -> list[str]:
         if set(data) - ALLOWED_FRONT_MATTER:
             errors.append(f"{package.name}: unsupported front matter")
             continue
-        metadata = data.get("metadata")
-        if data.get("name") != package.name or not isinstance(metadata, dict) or not metadata.get("action"):
-            errors.append(f"{package.name}: invalid name or metadata.action")
+        triggers = ACTION.findall(_section(source, "Scope"))
+        if data.get("name") != package.name or len(triggers) != 1:
+            errors.append(f"{package.name}: expected matching name and one catalog action in Scope")
             continue
         if not isinstance(data.get("description"), str) or not data["description"].strip():
             errors.append(f"{package.name}: missing description")
-        actions[package.name] = str(metadata["action"])
+        actions[package.name] = triggers[0]
 
         for section in REQUIRED_SKILL_SECTIONS:
             if not re.search(rf"^## {re.escape(section)}$", source, re.M):
@@ -136,20 +141,29 @@ def check(project: Path, require_requirements: bool = True) -> list[str]:
             errors.append(f"{package.name}: plan has unfinished placeholder")
         if require_requirements and requirements.is_file():
             requirements_text = requirements.read_text()
-            if "## Definition requirements" not in requirements_text or "## Acceptance evidence" not in requirements_text:
+            if "## Intention and Purpose" not in requirements_text or "## Acceptance evidence" not in requirements_text:
                 errors.append(f"{package.name}: incomplete extended requirements record")
             for requirement in _script_requirements(plan_text):
                 if requirement not in requirements_text:
                     errors.append(f"{package.name}: requirements record omits plan requirement")
 
-    catalog = (skills_root / "INFO.md").read_text() if (skills_root / "INFO.md").is_file() else ""
+    catalog = (skills_root / "INDEX.md").read_text() if (skills_root / "INDEX.md").is_file() else ""
     rows = dict(re.findall(r"^\| \[([^]]+)\]\([^)]*\) \| (.*?) \| [^|]+ \|", catalog, re.M))
     if list(rows) != list(actions):
-        errors.append("Skills Info does not list packages alphabetically")
+        errors.append("Skills index does not list packages alphabetically")
     for name, action in actions.items():
         if rows.get(name) != action:
             errors.append(f"{name}: catalog action mismatch")
     return errors
+
+
+def project_name(project: Path) -> str:
+    """Read the owning project from the local definitions used by both record writers."""
+    config = _front_matter((project / "assets/core/definitions.md").read_text())
+    name = config.get("project")
+    if not isinstance(name, str) or not name.strip():
+        raise ValueError("Project definitions must name the owner of the generated records")
+    return name.strip()
 
 
 def write_requirement_records(project: Path) -> None:
@@ -158,28 +172,35 @@ def write_requirement_records(project: Path) -> None:
     if errors:
         raise ValueError("Cannot write requirements until base validation passes: " + "; ".join(errors))
 
+    owner = project_name(project)
     for package in _packages(project):
         skill_text = (package / "SKILL.md").read_text()
         plan_text = (package / "docs/plan.md").read_text()
-        metadata = _front_matter(skill_text)["metadata"]
+        action = ACTION.findall(_section(skill_text, "Scope"))[0]
         role = ROLE.findall(skill_text)[0]
-        definition = _section(skill_text, "Scope")
+        definition = ROLE.sub("", _section(skill_text, "Scope"))
+        definition = ACTION.sub("", definition).strip()
+        # The scope moves from the package root to a file inside docs/.
+        definition = re.sub(
+            r"(\]\()(?![a-z]+:|/|#)([^)]+)\)",
+            lambda match: f"{match[1]}../{match[2]})", definition,
+        )
         script_requirements = _script_requirements(plan_text)
         listed_requirements = "\n".join(f"- {item}" for item in script_requirements)
         dependencies = _dependencies(skill_text)
         dependency_text = ", ".join(f"`{item}`" for item in dependencies) if dependencies else "None."
-        requirements = f"""# Requirements — {package.name}
+        requirements = f"""# {owner} requirements for {package.name}
 
-## Definition requirements
+## Intention and Purpose
 
 - Package name: `{package.name}`.
-- Catalog action: {metadata['action']}
+- Catalog action: {action}
 - Primary agent role: `{role}`.
 - Discovery description: { _front_matter(skill_text)['description'] }
 - Scope and decision conditions: {definition}
 - Dependencies: {dependency_text}
 
-## Skill-specific requirements
+## Requirements
 
 {listed_requirements}
 
@@ -188,29 +209,32 @@ def write_requirement_records(project: Path) -> None:
 - `SKILL.md` retains supported front matter, one primary role, Scope, Workflow, and Constraints.
 - `docs/plan.md` retains its five required plan sections.
 - Every skill-specific requirement above remains represented in the current plan.
-- Managed dependencies and the Skills INFO action entry resolve to active packages.
+- Managed dependencies and the skills index entry resolve to active packages.
 - QA is regenerated only after the full catalog and executable checks pass.
 """
-        (package / "docs/requirements.md").write_text(requirements)
+        if any((package / "code").rglob("*.py")):
+            rationale = _section(plan_text, "Delegation to Code")
+            requirements += f"\n## Implementation\n\nPython is justified for the following package responsibilities.\n\n{rationale}\n"
+        (package / "docs/definitions.md").write_text(requirements)
 
 
 def write_audit_process(project: Path) -> None:
     """Write the deterministic one-by-one regeneration sequence for maintainers."""
     rows = "\n".join(
-        f"| {position:02d} | `{package.name}` | `skills/{package.name}/docs/requirements.md` |"
+        f"| {position:02d} | `{package.name}` | `skills/{package.name}/docs/definitions.md` |"
         for position, package in enumerate(_packages(project), start=1)
     )
     process = f"""# Skill Regeneration and QA Process
 
 Use this process one skill at a time after a behavior or scope change.
 
-1. Read the current `SKILL.md`, `docs/plan.md`, and `docs/requirements.md`.
+1. Read the current `SKILL.md`, `docs/plan.md`, and `docs/definitions.md`.
 2. Confirm the scope, action, primary agent role, dependencies, constraints,
    and each skill-specific requirement remain correct.
 3. Revise the plan first when requirements change, then regenerate the skill
    instructions from that confirmed plan.
 4. Run `validate_catalog.py --project <project> --regenerate-all`.
-5. Run any package test suite and inspect the regenerated `docs/qa.md`.
+5. Run any package test suite and inspect the regenerated `docs/validation.md`.
 6. Record a live operational example separately when the skill is used on a
    topic, paper, or experiment; do not present structural QA as that evidence.
 
@@ -229,42 +253,39 @@ def write_qa_records(project: Path, validation_date: str) -> None:
     if errors:
         raise ValueError("Cannot write QA records until validation passes: " + "; ".join(errors))
 
+    owner = project_name(project)
+    # Run every executable suite before recording a pass for any package.
     for package in _packages(project):
-        has_code = any((package / "code").glob("*.py"))
-        has_tests = any((package / "tests").glob("test_*.py"))
-        executable = "Included executable checks passed." if has_code and has_tests else "No executable code is delegated by this skill."
-        qa = f"""# QA — {package.name}
+        for tests in sorted({path.parent for path in package.rglob("test_*.py")}):
+            subprocess.run(
+                [sys.executable, "-B", "-m", "unittest", "discover", "-s", str(tests.resolve())],
+                cwd=project.resolve(), check=True,
+            )
 
-## Summary
+    for package in _packages(project):
+        has_code = any((package / "code").rglob("*.py"))
+        action = ACTION.findall(_section((package / "SKILL.md").read_text(), "Scope"))[0]
+        evidence = f"""# {owner} validation for {package.name}
 
-- Overall status: VERIFIED
-- Validation date: {validation_date}
-- Scope: active skill package, extended requirements, plan, catalog action, dependency, and role binding.
+## Structural Validation
 
-## Evidence
+Overall status: VERIFIED
+Validation date: {validation_date}
 
-- Package structure: matching package name, supported front matter, non-empty description, and required instruction sections passed.
-- Plan: Summary, Description, Script Requirements, Delegation to Code, and Code Requirements sections passed.
-- Extended requirements: current plan requirements are represented in `docs/requirements.md`.
-- Integration: declared primary role, managed dependencies, and alphabetical Skills INFO action entry passed.
-- Executable checks: {executable}
+The package header, instruction sections, primary role and dependencies passed catalog validation.
 
-## Boundary
+## Requirements Assessment
 
-This status verifies the implemented instruction package and its deterministic checks. A future use against a live topic, paper, or experiment remains operational evidence rather than an implied historical run.
+The [package requirements](definitions.md) cover the operations specified in the [skill plan](plan.md). The [skills index](../../INDEX.md) lists the verified trigger “{action.rstrip(".")}”.
 """
-        (package / "docs/qa.md").write_text(qa)
+        if has_code:
+            evidence += "\n- Code validation [PASSED] -- The package test suite passed with unittest discovery under code/tests/.\n"
+        (package / "docs/validation.md").write_text(evidence)
 
-    catalog_path = project / "skills/INFO.md"
-    lines = catalog_path.read_text().splitlines()
-    refreshed = []
-    for line in lines:
-        if line.startswith("| [") and line.count("|") >= 6:
-            cells = line.split("|")
-            cells[3] = " VERIFIED "
-            line = "|".join(cells)
-        refreshed.append(line)
-    catalog_path.write_text("\n".join(refreshed) + "\n")
+    subprocess.run(
+        [sys.executable, "-B", "skills/info-maintain/code/render_skills_info.py", "--write"],
+        cwd=project.resolve(), check=True,
+    )
 
 
 if __name__ == "__main__":

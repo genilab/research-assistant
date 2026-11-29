@@ -1,5 +1,7 @@
 # Maintain GitHub Plan
 
+Project requirements: R8
+
 ## Summary
 
 Perform one explicit GitHub status, connection, versioned commit, or pull
@@ -12,14 +14,14 @@ down-sync skills. Its action parameter keeps the user in control of every
 state-changing step while providing one simple GitHub action. Every commit
 generates a factual message and creates a semantic GitHub release.
 
-For Knowledge-worker commits, it first reconciles the knowledge catalog and
-README Topics table, then applies the declared README profile before generating
+For project commits, it first reconciles the knowledge catalog and public action list, then applies the configured release profile before generating
 the commit preview.
 
 ## Script Requirements
 
 - It must accept `status`, `connect {owner/repository}`, `commit`, `commit
   version`, `commit minor version`, `commit major version`, and `pull`.
+- On Refresh research skills, preview upstream skill changes, preserve local customizations, apply only the selected compatible updates and validate the local portfolio.
 - It must confirm the exact project root before every operation.
 - It must keep status read-only.
 - It must initialize local Git only at the confirmed root and create a GitHub
@@ -36,7 +38,7 @@ the commit preview.
 
 ## Delegation to Code
 
-No code is delegated in this first Knowledge-worker migration. The unified
+No code is delegated for this workflow. The unified
 workflow must be validated before deterministic command automation is
 introduced.
 

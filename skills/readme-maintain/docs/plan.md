@@ -1,36 +1,27 @@
 # Skill Plan — readme-maintain
 
+Project requirements: R8, R9
+
 ## Summary
 
 Maintain a verified user-facing README for a full-publication development project.
 
 ## Description
 
-`readme-maintain` is an internal skill used when a project's `AGENTS.md`
-declares a public-release or private-repository README profile, or on a direct
+`readme-maintain` is an internal skill used when the project definitions declare a public or private release profile, or on a direct
 README request. It uses verified project evidence and reports missing facts
 rather than inventing content.
 
-For Knowledge-worker, the public-release README is intentionally limited to a
-purpose paragraph, stable GitHub Releases link, and verified Topics table.
-
 ## Script Requirements
 
-- It must read repository visibility and README profile from `AGENTS.md`
-  before deciding whether README maintenance applies.
-- It must select the public-release or private-repository template without
-  exposing information beyond the declared visibility.
-- It must generate public-release README content in this order: title,
-  one-line description, Infographics, Badges, What does, differentiators,
-  Getting started, and What can you do next.
-- It must reserve infographics for an approved generation process and use only
-  verified badges, clone commands, differentiators, and next operations.
-- It must maintain the root README automatically for a development project with full publication and leave an application project unchanged unless directly requested.
-- It must collect composition evidence from the project plan, architecture, release and roadmap records, module requirements, QA, existing README, and available assets, preserving accurate existing content.
-- It must use the plan's Title, Tagline, Core Proposition, and Key Ideas; verified architecture and requirements; QA-backed claims; and real assets to compose the infographic, banners, What is, Why, optional Key Ideas, Getting Started, and Examples layout.
-- It must ask the embedded audience, setup, example, public-capability, visual-asset, and support/contribution/license questions when the maintained records do not supply a required user-facing fact.
-- It must create or refresh the README when a full-publication development project is created or receives a direct request, and it must never infer that an application is safe to publish.
-- It must report unavailable required facts or assets instead of fabricating content.
+- Explain the first research conversation, optional private backup and selective upstream skill refresh under the public template’s onboarding headings.
+- Generate public copy from project-local definitions, actions and assets.
+
+- Select the README profile in the project definitions and preserve its publication boundaries.
+- For a public README, verify the overview diagram, evidence-backed badges in Agent Skills, Python version, skill count and license order, a centered operating cycle, benefit bullets, Getting started, and exact prompts written as sentences under Available actions.
+- Use maintained project records, actual assets, and current validation evidence for public claims.
+- Retain accurate content and report missing evidence for required claims.
+- Include optional examples only when requested and supported by a verified scenario.
 
 ## Delegation to Code
 

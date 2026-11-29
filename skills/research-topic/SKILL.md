@@ -1,15 +1,13 @@
 ---
 name: research-topic
 description: "Research a focused topic and preserve a source-aware synthesis in the knowledge base."
-metadata:
-  source: project
-  action: Research one focused knowledge topic.
 ---
 
 # Research Topic
 
 ## Scope
 
+Catalog action: Research one focused knowledge topic.
 Primary agent role: research-agent.
 
 This is an external skill. Use it when the user says `Research topic {topic}`
@@ -25,7 +23,7 @@ and open questions preserved. User activation command: `Research topic {topic}`.
    constraints, and desired depth. Ask for clarification when the topic or
    question is too broad to research responsibly, the intended scope conflicts,
    or a required source restriction is absent.
-2. Locate the topic. If it does not exist, invoke `topic-create` before doing
+2. Locate the topic. If it does not exist, invoke `topic-maintain` before doing
    research. Retain the established topic schema rather than creating a second
    research store.
 3. Use the supplied corpus or, when the request calls for external research,
@@ -34,7 +32,7 @@ and open questions preserved. User activation command: `Research topic {topic}`.
    URL detail to revisit every source. Do not imply that search ranking proves
    quality.
 4. Evaluate relevance, source type, date, and material limitations. Use
-   `info-learn` to preserve the sources and concise, attributed learning in the
+   `topic-maintain` to preserve the sources and concise, attributed learning in the
    topic. Put interpretations, hypotheses, conflicts, and unanswered questions
    in the ideas record rather than presenting them as established facts.
 5. Report the topic updated, sources added, central findings, limitations, and
@@ -55,5 +53,4 @@ and open questions preserved. User activation command: `Research topic {topic}`.
 
 ## Dependencies
 
-- `topic-create`
-- `info-learn`
+- `topic-maintain`

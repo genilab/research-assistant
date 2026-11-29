@@ -1,9 +1,6 @@
 ---
 name: code-document
 description: Document and validate managed source code when code or test files need the code-worker documentation standard.
-metadata:
-  source: core
-  action: Apply the shared documentation standard to skill code and tests.
 ---
 
 # Document Code
@@ -16,6 +13,7 @@ applying the code-worker documentation standard without changing behavior. Its
 inputs are the source file and its owning project, module, or skill record, and
 it produces documented source plus validation findings. It has no user activation
 command; a calling workflow invokes it.
+Catalog action: Apply the shared documentation standard to skill code and tests.
 Primary agent role: skill-agent.
 
 ## Workflow

@@ -1,5 +1,7 @@
 # Skill Plan — experiment-plan
 
+Project requirements: R6
+
 ## Summary
 
 Design one evidence-aware experiment before execution.
@@ -11,6 +13,7 @@ and makes measurement, validity, and operational dependencies explicit.
 
 ## Script Requirements
 
+- Compare candidate designs with the researcher and record their choice or deferral before writing a proposed protocol.
 - Require a research question, testable claim, and available constraints.
 - Specify comparison, measures, procedure, analysis, and decision conditions.
 - Record validity, ethical, and operational limits.

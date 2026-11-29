@@ -1,28 +1,26 @@
 ---
 name: github-maintain
 description: Perform one explicitly requested GitHub connection, status, versioned commit, or pull operation for a confirmed project.
-metadata:
-  source: core
-  action: Connect, inspect, versioned commit, or pull one project on explicit request.
 ---
 
 # Maintain GitHub
 
 ## Scope
 
-Use this skill when the user says `GitHub {action}` for one confirmed project.
+Use this skill for `Refresh research skills` or when the user says `GitHub {action}` for one confirmed project.
 Supported actions are `status`, `connect {owner/repository}`, `commit`,
 `commit version`, `commit minor version`, `commit major version`, and `pull`.
 Every commit action generates a concise message from the changed files and
 creates a GitHub-controlled semantic version release. It never synchronizes
 automatically. Apply the portable
 [version-control standard](docs/version_control.md).
+Catalog action: Connect, inspect, versioned commit, or pull one project on explicit request.
 Primary agent role: publication-agent.
 
 ## Workflow
 
-1. Read `docs/plan.md`, the target project's `AGENTS.md`, and its main
-   `INFO.md`. Confirm the exact project root and requested GitHub action.
+1. Read `docs/plan.md`, the target project's `AGENTS.md`, and its master
+   `INDEX.md`. Confirm the exact project root and requested GitHub action.
 2. For `status`, inspect and report the local Git root, origin, branch,
    upstream, working-tree state, and available ahead/behind information without
    changing state.
@@ -31,10 +29,8 @@ Primary agent role: publication-agent.
    create the named GitHub repository only when it is absent and the user has
    explicitly selected public or private visibility, then configure a
    non-conflicting `origin`. Do not commit, push, or pull.
-4. For a Knowledge-worker commit action, first invoke
-   `knowledge-base-maintain` to reconcile `knowledge/INFO.md` and the minimal
-   README Topics table from verified topics, then invoke `readme-maintain`
-   using the declared README profile. Then confirm the branch and upstream,
+4. For a project commit action, first invoke
+   `topic-maintain` to reconcile `knowledge/INFO.md` with verified topics. Use `readme-maintain` to check the README against the public actions and configured release profile. Then confirm the branch and upstream,
    inspect the changed files, and generate a concise factual commit message.
    Preview the proposed changed files, message, and next version before
    mutation. Commit and push the confirmed project changes, create and push an
@@ -49,6 +45,14 @@ Primary agent role: publication-agent.
 7. Report factual resulting state, including any commit, version, release URL,
    or revision identifier,
    or escalate when the requested operation is unsafe or ambiguous.
+
+### Refresh research skills
+
+On `Refresh research skills`, fetch the public project directly with `git fetch --no-tags https://github.com/genilab/research-assistant.git HEAD` and record the commit from `git rev-parse FETCH_HEAD`. This also works when origin points to the researcher’s private repository. Use the recorded commit for the rest of this refresh.
+
+Compare that revision with the portfolio using `git diff --name-status HEAD <revision> -- skills/`. Inspect local changes, including untracked files, and compare the selected packages against their common base to distinguish local edits from incoming changes. Show additions, changes, removals and dependencies. Flag any update that needs a change outside the selected skills. Let the researcher select compatible updates and resolve overlapping customizations before applying them.
+
+Apply only the selected incoming changes under `skills/`. Preserve local-only packages, unrelated edits and all research records. Check generated skill indexes, run the full local validator and report the result. The refresh ends with local changes available for review. A private backup, commit or push is a separate request.
 
 ## Constraints
 

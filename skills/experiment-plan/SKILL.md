@@ -1,32 +1,28 @@
 ---
 name: experiment-plan
 description: Design one topic-local experiment with a testable question, method, measures, validity checks, and decision conditions.
-metadata:
-  source: project
-  action: Plan one topic experiment.
 ---
 
 # Plan Experiment
 
 ## Scope
 
-Use when the researcher says `Plan experiment for {topic}` and supplies a
+Use `Elaborate experiment {question or research line}` for a design session.
+The existing request `Plan experiment for {topic}` also accepts a
 research question, claim, or decision to test. It receives the topic and
 available constraints, then produces an experiment plan. Ask for clarification
 when the question, comparison, measure, available materials, or ethical scope
 is insufficiently defined.
+Catalog action: Plan one topic experiment.
 Primary agent role: experiment-agent.
 
 ## Workflow
 
-1. Read `docs/experimentation-standard.md`, topic ideas, and relevant evidence.
-2. Define the question, hypothesis or claim, baseline, materials or data,
-   variables, measures, procedure, analysis plan, and decision rule.
-3. Record validity threats, limitations, ethical or operational constraints,
-   and conditions for stopping or revising the plan.
-4. Write `experiments/{experiment-id}-plan.md`, add a dated index entry, and
-   update topic `INFO.md` with the linked experiment status.
-5. Route observed output to `result-catalog`; do not report anticipated results.
+1. Read `docs/experimentation-standard.md`, topic ideas, and relevant evidence. Use the [design session guide](docs/experiment-design-session.md) to compare alternatives.
+2. Restate the decision and what observation could challenge the hypothesis. Elicit the researcher's constraints. Generate materially different candidate designs, including an alternative explanation or disconfirming test.
+3. Compare each design's baseline, measures, expected result patterns, threats to validity, access, cost and feasibility. Recommend a design with reasons and ask which to develop. If the choice is deferred, return the alternatives and open decision.
+4. After the researcher selects a design, specify materials, procedure, analysis, reproducibility and stop conditions. Link the question, alternatives and choice in the proposed plan under `experiments/{experiment-id}-plan.md`. Update the experiment index once and link it from topic INFO.
+5. Record expected patterns as predictions. Observed results supplied later belong to `findings-assess`.
 
 ## Constraints
 
@@ -35,4 +31,4 @@ Primary agent role: experiment-agent.
 
 ## Dependencies
 
-- `result-catalog`
+- `findings-assess`

@@ -12,7 +12,7 @@ data in this README.
 
 | Entry point | Location |
 | --- | --- |
-| Project information | [INFO.md](INFO.md) |
+| Project information | [INDEX.md](INDEX.md) |
 | Operating guidance | [AGENTS.md](AGENTS.md) |
 
 Use this template only when the project owner selects private-repository README

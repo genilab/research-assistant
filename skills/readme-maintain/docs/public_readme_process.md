@@ -1,17 +1,9 @@
-# Public Release README Process
+# Public README process
 
-Use this process when `AGENTS.md` declares `README profile: public-release`.
-
-1. Read the project purpose, verified public capabilities, repository URL, and
-   approved public actions from the project's maintained records.
-2. Populate the title and one-line description with verified wording only.
-3. Add an infographic only after its generation and approval process exists.
-   Until then, state that no infographic is published for the release; never
-   add a speculative image or broken asset reference.
-4. Add only badges backed by public, current facts. Prefer a GitHub Release
-   badge when releases exist; omit unsupported badges.
-5. Explain what the project does and list only verified differentiators.
-6. Provide tested clone-and-enter commands for the repository.
-7. List the next public operations and exact commands or concise instructions.
-8. Before an explicit GitHub commit, recheck every URL, badge, command, and
-   public claim. Preserve the section order in the public-release template.
+1. Present Research-assistant under its own name. Describe what researchers can do with it. Use project-specific wording in the tagline, overview, image descriptions and badges. Keep framework provenance in the technical records. Read the project's publication profile, purpose, operating cycle, public action catalog, and validation evidence.
+2. Follow the [public template](public_release_template.md). Place the title and one-line definition above the overview diagram. Reuse the current rendered overview from `assets/diagrams/` with meaningful alt text. Keep its editable source there when available.
+3. Center the applicable badges immediately below the overview image in this order: Agent Skills, Python version, skill count, license. Use Python as the badge label and verify its version against the validation guide. Count the active skill packages. Link a license badge to the project’s own license file only when its terms are confirmed. Omit unconfirmed categories. Store the individual badge files with the overview in `assets/diagrams/` and give each badge descriptive alt text. Update the badge image and its alt text together.
+4. Open Overview with the project’s purpose and record model. Introduce the ordered cycle in a centered paragraph with bold stages separated by arrows. Explain independent entry points and human decisions. Under Why do we need this?, introduce the benefits and write a list with a bold lead and concrete explanation per bullet.
+5. Begin Getting started with the public clone command and working folder. Describe initialization as a conversation about interests, material the researcher can share, candidate questions and their choice of a research line. Under Saving your copy, recommend an optional private repository and explain how to push selected commits there. Under Keeping it up to date, explain how a local or privately backed portfolio can preview and apply upstream skill updates while preserving research content and local customizations.
+6. Under Available actions, explain that the entries are requests in chat and link the skills catalog. Take each exact prompt from the public interface inventory. Write one sentence per bullet, using the backticked prompt as its subject followed directly by a verb and an observable result.
+7. Check the rendered heading and badge order, cycle, benefit bullets, all public actions, relative links and setup evidence. Run the project documentation gate. Record any gaps and present the result for review.

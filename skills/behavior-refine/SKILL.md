@@ -1,20 +1,17 @@
 ---
 name: behavior-refine
 description: Learn one reusable research behavior from researcher-supplied examples or instructions and record its scope, evidence, and limits.
-metadata:
-  source: project
-  action: Refine one research behavior.
 ---
 
 # Refine Behavior
 
 ## Scope
 
-Use when the researcher supplies examples or instructions for a new research
-practice. It receives the examples, intended use, and proposed behavior; it
+Use when the researcher supplies examples or instructions for a research or project-maintenance practice. It receives the examples, intended use, and proposed behavior; it
 produces a confirmed, bounded addition to a guideline or a proposal for a new
 skill. Ask for clarification when the behavior, evidence, scope, or owner is
 ambiguous.
+Catalog action: Refine one research behavior.
 Primary agent role: research-agent.
 
 ## Workflow
@@ -23,9 +20,9 @@ Primary agent role: research-agent.
 2. Separate observed pattern, researcher preference, activation condition,
    expected outcome, limits, and evidence for reuse.
 3. Propose the smallest durable change: a guideline addition, skill revision, or
-   new skill plan. Obtain researcher confirmation before changing it.
-4. Route a new or revised skill through `skill-create` and refresh the framework
-   catalogue after confirmation.
+   new skill plan. An explicit request to implement the practice confirms the change. Seek clarification if its scope or owner is unclear.
+4. Route a new or revised skill through `skill-maintain` and refresh the framework
+   catalogue after confirmation. For an operating practice, record the rule in the owning skill and plan, update affected dispatcher rows and templates, and exercise the change in a fresh project copy.
 
 ## Constraints
 
@@ -35,4 +32,4 @@ Primary agent role: research-agent.
 
 ## Dependencies
 
-- `skill-create`
+- `skill-maintain`

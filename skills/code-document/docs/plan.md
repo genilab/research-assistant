@@ -1,5 +1,7 @@
 # Skill Plan — code-document
 
+Project requirements: R2, R8
+
 ## Summary
 
 Document and validate managed source and test code.
